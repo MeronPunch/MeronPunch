@@ -48,7 +48,7 @@ function edit10(id){
  <div>${media10(a)}</div><h3>关联与观点沿革</h3>${related.map(b=>`<div>${E(b.date)} · ${link10(b)} ${E(b.body.slice(0,90))}</div>`).join('')}
  <details><summary>管理双向链接</summary>${live10().filter(b=>b!==a).map(b=>`<label><input type="checkbox" data-rel="${b.id}" ${a.links.includes(b.id)?'checked':''}>${label10(b)}</label>`).join('')}</details>
  <details><summary>历史版本 · ${a.history.length}</summary>${a.history.map((b,i)=>`<p>${E(b.date)} ${label10(b)} · ${E(b.body.slice(0,60))} <button onclick="restore10(${i})">恢复并保留现稿</button></p>`).join('')}</details>
- <div class="bar10">${['TXT','Markdown','Word','EPUB','APA','BibTeX','打印 / PDF','书签 PNG'].map((n,i)=>`<button onclick="export10(${i})">${n}</button>`).join('')}</div>`;
+ <div class="bar10">${['TXT','Markdown','下载 Word','EPUB','APA','BibTeX','打印','书签 PNG','下载 PDF'].map((n,i)=>`<button onclick="export10(${i})">${n}</button>`).join('')}</div>`;
  editor10.oninput=e=>{
  const el=e.target,k=el.dataset.k,r=el.dataset.rel;
  if(k)a[k]=el.type==='checkbox'?el.checked:el.value;
@@ -70,25 +70,23 @@ function export10(i){
  if(i<2)return download10(s+(i?'.md':'.txt'),body);
  if(i===4)return download10(s+'.txt',[a.author||'佚名','('+(a.year||'n.d.')+')',s,a.publisher].filter(Boolean).join('. ')+'.');
  if(i===5)return download10(s+'.bib','@book{item'+a.id.replaceAll('-','')+',\n'+['author','year','title','publisher','isbn'].filter(k=>a[k]).map(k=>'  '+k+'={'+String(a[k]).replace(/[{}]/g,'')+'}').join(',\n')+'\n}');
- if(i===6)return print10(body);
+ if([2,6,8].includes(i))return document12(i===2?'word':i===6?'print':'pdf',s,[
+  [a.type,a.date,a.tags].filter(Boolean).join(' · '),
+  [a.author,a.translator,a.publisher,a.year,a.isbn].filter(Boolean).join(' · '),
+  a.origin&&'原文\n'+a.origin,a.translation&&'译文 / 对照稿\n'+a.translation,a.body])
  if(i===7){
  const c=document.createElement('canvas');c.width=630;c.height=1680;const g=c.getContext('2d');g.fillStyle='#23483e';g.fillRect(0,0,630,1680);g.strokeStyle='#e1bd89';g.strokeRect(25,25,580,1630);g.fillStyle='#f4dfad';g.font='40px serif';g.fillText('✦　'+s,70,170,490);g.font='34px serif';let y=310,x=70;for(const ch of a.body){if(x>520||ch==='\n'){x=70;y+=62}if(y>1430)break;if(ch!=='\n'){g.fillText(ch,x,y);x+=g.measureText(ch).width}}g.fillText('隐修　·　'+a.date,70,1550,490);return c.toBlob(b=>download10(s+'.png',b,'image/png'))
  }
  const z={},put=(k,v)=>z[k]=fflate.strToU8(v);
  const lines=body.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').split('\n').map(E);
- if(i===2){
- put('[Content_Types].xml','<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
- put('_rels/.rels','<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
- put('word/document.xml','<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+lines.map(l=>'<w:p><w:r><w:t xml:space="preserve">'+l+'</w:t></w:r></w:p>').join('')+'</w:body></w:document>');
- return download10(s+'.docx',fflate.zipSync(z),'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
- }
+
  z.mimetype=[fflate.strToU8('application/epub+zip'),{level:0}];
  put('META-INF/container.xml','<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="book.opf" media-type="application/oebps-package+xml"/></rootfiles></container>');
  put('book.opf',`<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="id">urn:uuid:${a.id}</dc:identifier><dc:title>${E(s)}</dc:title><dc:language>zh</dc:language><meta property="dcterms:modified">${new Date().toISOString().slice(0,19)}Z</meta></metadata><manifest><item id="book" properties="nav" href="book.xhtml" media-type="application/xhtml+xml"/></manifest><spine><itemref idref="book"/></spine></package>`);
  put('book.xhtml',`<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>${E(s)}</title></head><body><nav epub:type="toc"><ol><li><a href="#start">${E(s)}</a></li></ol></nav><section id="start">${lines.map(l=>'<p>'+l+'</p>').join('')}</section></body></html>`);
  download10(s+'.epub',fflate.zipSync(z),'application/epub+zip')
 }
-function print10(s){const w=window.open('','_blank');if(!w)return alert('请允许弹窗后重试');w.opener=null;w.document.body.style='white-space:pre-wrap;line-height:1.9;margin:8%';w.document.body.textContent=s;w.print()}
+function print10(s){const w=window.open('','_blank');if(!w)return alert('请允许弹窗后重试');w.opener=null;w.document.body.style='overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.9;margin:8%';w.document.body.textContent=s;w.print()}
 function map10(){
  const rows=live10().filter(a=>a.links.length||live10().some(b=>b.links.includes(a.id))).slice(0,36);
  if(!rows.length)return toast('在档案内管理双向链接后，这里会显示关系图');

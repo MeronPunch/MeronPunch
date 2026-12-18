@@ -22,7 +22,7 @@ function goto10(id){pop10.close();go(id)}
 function all10(){
  popup10('书房导航',`<small id="linkStatus10">${E($("cloudBadge").textContent)}</small><div class="grid10">${navs.map(([id,n])=>`<button onclick="goto10('${id}')">${E(n)}</button>`).join('')}<button onclick="pop10.close();editPresence()">在线状态</button><button onclick="settings10()">个人偏好</button><button onclick="radio10.show()">窗边电台</button></div>`)
 }
-function hush10(p=preference()){
+function hush10(p=preference()){if(page==='silence'&&!p.still12?.alerts)return true;
  const h=new Date().getHours(),from=+p.hushFrom,to=+p.hushTo;
  return !!p.silent10||!!(p.hushOn&&from!==to&&(from<to?h>=from&&h<to:h>=from||h<to))
 }
@@ -65,7 +65,7 @@ render=function(){
  const key=vault10.who(),p=preference();
  if(seen10!==key){
  seen10=key;pop10.close();if(editor10.open)editor10.close();query10=kind10='';last10=null;hits10=[];
- if(key&&p.remember10!==false&&navs.some(n=>n[0]===p.last10))page=p.last10;else page='home'
+ if(key&&p.remember10!==false&&navs.some(n=>n[0]===p.last10))page=p.last10;else page=key?'meetings':'home'
  }
  if(key&&p.last10!==page)savePref({last10:page});
  base10();vault10.load();radio10.reset();
