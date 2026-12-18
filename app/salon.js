@@ -40,8 +40,8 @@ function quiet10(){
 }
 function controls10(){
  const p=preference(),logs=focusFor().logs;
- return `<div class="d10 bar10"><button onclick="quiet10()">${p.quiet10?'退出静坐':'静坐'}</button>
- ${p.quiet10?'':`<button onclick="watch10()">${p.watch10?.start?'暂停':'正向计时'} <span id="watch10"></span></button><button onclick="watch10(true)">归零</button>`}
+ return `<div class="d10 bar10"><button onclick="quietEnter11()">${false?'退出静坐':'静坐'}</button>
+ ${false?'':`<button onclick="watch10()">${p.watch10?.start?'暂停':'正向计时'} <span id="watch10"></span></button><button onclick="watch10(true)">归零</button>`}
  <button onclick="settings10()">偏好</button>
  ${p.noLog?'':`<small>${['read','study','research','write'].map((k,i)=>['阅读','学习','研究','创作'][i]+' '+Math.round(logs.filter(x=>x.kind===k).reduce((s,x)=>s+x.minutes,0))+'′').join('　')}</small>`}</div>`
 }

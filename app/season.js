@@ -174,7 +174,7 @@ function buy94(k){
 function furnishings(){
  return all94().filter(([k])=>!world7().stored94?.[k]).map(([k,n])=>{
  const [x,y]=where94(k);
- return `<button class="furnish" aria-label="移动${n}" style="left:${x}%;top:${y}%;${style10(k)}" onpointerdown="drag94(event,'${k}')" onclick="if(!this.moved94)adjust94('${k}');this.moved94=false">${asset94(k)}</button>`
+ return `<button class="furnish" aria-label="移动${n}" style="left:${x}%;top:${y}%;${style10(k)}" onpointerdown="drag94(event,'${k}')" onclick="if(!this.moved94)use11('${k}');this.moved94=false">${asset94(k)}</button>`
  }).join('')
 }
 function adjust94(k){

@@ -72,9 +72,9 @@ function clock9(){
  <select aria-label="用途" onchange="focusKind(this.value);this.value=focusFor().kind"><option value="read">阅读</option><option value="study" ${f.kind==='study'?'selected':''}>学习</option><option value="research" ${f.kind==='research'?'selected':''}>研究</option><option value="write" ${f.kind==='write'?'selected':''}>创作</option></select><small>第 ${f.cycle+1} 轮</small></div></section>`;
 }
 morePages.focus=()=>{
- const rest=focusPage(),history=rest.slice(rest.indexOf('<details class="sound">'));
+ const rest=focusPage(),history=rest.slice(rest.indexOf('<section class="panel"><h3>我的专注记录'));
  return `<div class="tools9"><button class="btn exit93" onclick="exit93()">← 退出房间</button><button class="btn secondary" onclick="toggleImmersion7()" id="immerse93">沉浸模式</button><button class="btn secondary" onclick="radio10.show()">♫ 窗边电台</button></div><div class="study9"><div class="stage">${roomScene7()}${clock9()}</div>${chatSection()}</div>${controls10()}
- <div class="tools9"><div id="rooms93" class="tools9" style="width:100%">${pairControls()}</div><button class="btn secondary" onclick="editCharacter7()">换装</button>
+ <div class="tools9"><div id="rooms93" class="tools9" style="width:100%">${pairControls()}</div>
  <button class="btn secondary presence96" onclick="editPresence()">${manual94()} ▾</button>
  
  <button class="btn secondary" onclick="go('room7')">家具商店</button></div>

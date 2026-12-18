@@ -71,11 +71,11 @@ render=function(){
  base10();vault10.load();radio10.reset();
  const body=document.body;body.dataset.page=page;
  if(key&&$('cloudBadge')&&$('linkStatus10'))put95('linkStatus10',$('cloudBadge').textContent);
- for(const [k,b] of Object.entries({still10:p.low10,night10:p.night10,quiet10:p.quiet10,compact10:p.hideStats!==false}))body.classList.toggle(k,!!b);
+ for(const [k,b] of Object.entries({still10:p.low10,night10:p.night10,quiet10:false,compact10:p.hideStats!==false}))body.classList.toggle(k,!!b);
  body.style.setProperty('--size10',(Number(p.size)||16)+'px');body.style.setProperty('--line10',Number(p.height)||1.8);body.style.setProperty('--font10',({'宋体':'Georgia,Songti SC,serif','圆体':'ui-rounded,sans-serif','等宽':'monospace'})[p.font]||'system-ui,sans-serif');
  for(const [i,b] of Array.from($('nav').children).entries())if(p.omit?.includes(navs[i]?.[0]))b.style.display='none';
  for(const b of document.querySelectorAll('#dock10 button'))b.classList.toggle('sel10',b.dataset.key===page);
- if(page==='room7')$('view').insertAdjacentHTML('afterbegin','<div class="bar10 d10"><button onclick="decor10()">装修历史</button></div>');
+ if(page==="room7")$("view").insertAdjacentHTML("afterbegin",'<button class="btn" onclick="go(&quot;loft&quot;)">进入互动阁楼</button>');if(page==='room7')$('view').insertAdjacentHTML('afterbegin','<div class="bar10 d10"><button onclick="decor10()">装修历史</button></div>');
  if(page==='settings')$('view').insertAdjacentHTML('afterbegin','<div class="bar10 d10"><button onclick="settings10()">个人偏好</button><button onclick="all10()">全部栏目</button></div>');
  if(page==='writing')$('view').insertAdjacentHTML('afterbegin','<div class="bar10 d10"><button onclick="create10(\'小说\')">新建私人离线稿</button><button onclick="go(\'desk\')">查看私人档案</button></div>');
  tick10()
