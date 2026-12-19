@@ -16,7 +16,7 @@ function style10(k){
 }
 function salon10(){
  const meetings=state.meetings.map((m,i)=>({...m,i})).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
- return `<div class="panel d10"><h2>共读日历</h2><div class="bar10"><button onclick="openMeeting()">预约</button><button onclick="draw10()">盲选共读书</button><button onclick="host10()">轮换主持</button><button onclick="debate10()">讨论计时</button></div>
+ return `<div class="panel d10"><h2>共读日历</h2><div class="bar10"><button onclick="openMeeting()">预约</button><button onclick="host10()">轮换主持</button><button onclick="debate10()">讨论计时</button></div>
  <p>本轮主持　${E(member(world7().host10||state.members[0]?.id))}　<span id="debate10"></span></p>
  ${meetings.map(m=>`<article class="entry10"><small>${E(m.date)} · ${E(m.status)}</small><h3>${E(m.title)}</h3><p>${E(m.topics)}</p><div class="bar10"><button onclick="minutes10(${m.i})">纪要打印 / PDF</button><button onclick="create10('观点',{title:state.meetings[${m.i}].title,book:state.meetings[${m.i}].book})">独立写下观点</button></div></article>`).join('')||'尚无预约'}
  <h3>我的待解问题</h3>${live10().filter(a=>a.type==='问题'&&!a.done).map(link10).join('')||'暂无'} </div>`

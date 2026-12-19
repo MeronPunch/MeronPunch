@@ -1,5 +1,5 @@
 'use strict';
-const groups11={'共读':['meetings','home','books','notes','salon','draw','wishlist'],'阅读':['reviews','themes','links','year'],'研习':['desk','writing'],'陪伴':['hall','focus','silence','talk'],'起居':['space','room7','loft','den','social7','memory'],'管理':['settings']};
+const groups11={'共读':['meetings','home','books','notes','salon','draw'],'研习':['desk','writing'],'陪伴':['hall'],'起居':['space','room7','social7'],'管理':['settings']};
 for(const [id,n] of Object.entries({draw:'抽书',hall:'专注室',silence:'静坐空间',loft:'阁楼工坊',talk:'聊天室'}))navs.push([id,n,'M4 20V9L12 3l8 6v11z']);
 navs.find(a=>a[0]==='focus')[1]='专注房间';
 navs.find(a=>a[0]==='books')[1]='图书馆';
@@ -15,16 +15,16 @@ morePages.loft=()=>`<section class="panel d10"><div class="bar10"><h2>我的阁�
 morePages.talk=()=>chatSection();
 const accountButtons11=()=>`<div class="grid10"><button onclick="pop10.close();mySpace()">我的空间</button><button onclick="pop10.close();editSpace()">昵称与资料</button><button onclick="pop10.close();photo94()">更换头像</button><button onclick="pop10.close();editCharacter7()">角色衣柜</button><button onclick="pop10.close();editPresence()">在线状态</button><button onclick="inbox10()">消息中心</button><button onclick="settings10()">个人偏好</button><button onclick="goto10('settings')">设置中心</button>${identity?'<button onclick="pop10.close();logout5()">退出登录</button>':''}</div>`;
 function profile11(){popup10(member(state.active),accountButtons11())}
-function pin11(id){const pin=preference().pin11||[];savePref({pin11:pin.includes(id)?pin.filter(x=>x!==id):[...pin,id]});render();if(pop10.open)all10()}
+function pin11(id){const pin=(preference().pin11||[]).map(parent13);savePref({pin11:pin.includes(id)?pin.filter(x=>x!==id):[...pin,id]});render();if(pop10.open)all10()}
 function group11(){
- const p=preference(),pin=p.pin11||[],dict=navText11();
- return Object.entries({共读:groups11.共读,'常用':pin,...groups11}).filter(([,ids])=>ids.length).map(([name,ids])=>`<details class="section11" ${(ids.includes(page)||(p.fold11?.[name]??['常用','共读','阅读'].includes(name)))?'open':''}><summary onclick="savePref({fold11:{...preference().fold11,'${name}':!this.parentNode.open}})">${dict[name]}</summary>${ids.filter(id=>!p.omit?.includes(id)).map(id=>`<div><button class="nav ${id===page?'active':''}" onclick="goto10('${id}')">${dict[id]||names11(id)}</button><button aria-label="收藏栏目" onclick="pin11('${id}')">${pin.includes(id)?'★':'☆'}</button></div>`).join('')}</details>`).join('')
+ const p=preference(),pin=[...new Set((p.pin11||[]).map(parent13))],dict=navText11();
+ return Object.entries({共读:groups11.共读,'常用':pin,...groups11}).filter(([,ids])=>ids.length).map(([name,ids])=>`<details class="section11" ${(ids.includes(parent13(page))||(p.fold11?.[name]??['常用','共读'].includes(name)))?'open':''}><summary onclick="savePref({fold11:{...preference().fold11,'${name}':!this.parentNode.open}})">${dict[name]}</summary>${ids.filter(id=>!p.omit?.includes(id)).map(id=>`<div><button class="nav ${id===parent13(page)?'active':''}" onclick="goto10('${id}')">${dict[id]||names11(id)}</button><button aria-label="收藏栏目" onclick="pin11('${id}')">${pin.includes(id)?'★':'☆'}</button></div>`).join('')}</details>`).join('')
 }
 all10=function(){popup10('书房导航',group11()+'<button onclick="profile11()">我的账号</button> <button onclick="radio10.show()">窗边电台</button>')};
 let pos11={},lastOwner11='',fade11;
 const routeRender11=render,routeGo11=go;
 render=function(){
- meeting12.before();
+ room13.before();meeting12.before();
  const user=vault10.who();if(lastOwner11!==user){
  if(lastOwner11){meeting12.forget();still12.clear();voice11.end();quote11=null;checked11='';filter11='';limit11=100;pos11={}}
  lastOwner11=user;
@@ -36,7 +36,9 @@ render=function(){
  if(page==='settings'){
  $('view').insertAdjacentHTML('afterbegin','<section class="panel d10"><h2>我的账号</h2>'+language11()+accountButtons11()+'<button hidden id="admin11" onclick="invitations11()">成员与邀请</button></section>');admin11()
  }
- meeting12.after();
+ meeting12.after();room13.after();
+ const section=[['room7','den','loft'],['social7','memory'],['books','reviews','themes','links','year'],['desk','writing']].find(a=>a.includes(page));
+ if(section)$('view').insertAdjacentHTML('afterbegin','<div class="bar10 d10 sub13">'+section.filter(id=>!preference().omit?.includes(id)).map(id=>`<button aria-pressed="${page===id}" onclick="go('${id}')">${navText11()[id]||names11(id)}</button>`).join('')+'</div>');
  if(page==='focus')$('view').querySelector('.tools9')?.insertAdjacentHTML('beforeend','<button class="btn secondary" onclick="savePref({hideChat11:!preference().hideChat11});render()">'+(preference().hideChat11?'展开聊天':'收起聊天')+'</button>');
  document.body.classList.toggle('hideChat11',page==='focus'&&!!preference().hideChat11);
  if($('loft11'))loft11();
@@ -45,6 +47,7 @@ render=function(){
  $('still11').onpointermove=$('still11').onpointerdown=wake;wake()
  }
 };
+function parent13(id){return ({wishlist:'draw',reviews:'books',themes:'books',links:'books',year:'books',focus:'hall',talk:'hall',silence:'hall',den:'room7',loft:'room7',memory:'social7'})[id]||id}
 function navigate11(id,push){
  if(id==='silence'&&(focusFor().end||inRoom93()||preference().watch10?.start))return quietEnter11();
  if(!navs.some(n=>n[0]===id))return;

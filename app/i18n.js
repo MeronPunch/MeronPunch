@@ -8,7 +8,7 @@ const terms11={
 function navText11(){
  const keys=['常用','起居','阅读','研习','陪伴','管理','home','space','room7','loft','den','social7','memory','books','notes','reviews','themes','wishlist','links','year','desk','writing','meetings','salon','hall','focus','silence','talk','settings','search','mail','prefs','idea','all','more','shelf','timer','table'];
  const lang=preference().lang11||'zh',words=(terms11[lang]||terms11.zh).split('|');
- return {...Object.fromEntries(keys.map((k,i)=>[k,words[i]])),...({zh:{共读:'共读空间',home:'共读首页',draw:'书单抽选',salon:'共读日历',a:'读书会',b:'书架',c:'笔记',d:'日历',e:'专注'},ja:{共读:'読書会',draw:'本の抽選',a:'読書会',b:'本棚',c:'ノート',d:'予定',e:'集中'},en:{共读:'Book club',draw:'Book draw',a:'Club',b:'Shelf',c:'Notes',d:'Dates',e:'Focus'}}[lang]||{})}
+ return {...Object.fromEntries(keys.map((k,i)=>[k,words[i]])),...({zh:{共读:'共读空间',home:'共读首页',draw:'共读书单',salon:'共读日历',a:'读书会',b:'书架',c:'笔记',d:'日历',e:'专注'},ja:{共读:'読書会',draw:'本の抽選',a:'読書会',b:'本棚',c:'ノート',d:'予定',e:'集中'},en:{共读:'Book club',draw:'Book draw',a:'Club',b:'Shelf',c:'Notes',d:'Dates',e:'Focus'}}[lang]||{})}
 }
 function translate11(){
  const t=navText11();

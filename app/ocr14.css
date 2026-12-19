@@ -1,0 +1,14 @@
+.scanEntry,.scan14 header,.scanTools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.scan14{margin:auto;padding:18px;width:min(880px,96vw);max-height:92dvh;overflow:auto;border:none;border-radius:20px;background:#fcf8ee;color:#493f31;box-sizing:border-box}
+.scan14::backdrop{background:#18231eb5}.scan14 header{justify-content:space-between;font-size:20px}
+.scanGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.scanGrid section{min-width:0}
+.scan14 :is(button,.scanTools label,select){font:inherit;border:none;border-radius:10px;color:#385548;background:#e5ebdf;padding:9px 12px;cursor:pointer;margin:0;width:auto}
+.scan14 button:disabled{opacity:.5}.scan14 :is(#run,#apply){background:#335648;color:white}
+.scan14 #apply{margin:10px 0;width:100%}.scan14 textarea{width:100%;font-size:16px;line-height:1.7;margin-top:6px}
+.scan14 small{display:block;color:#665843;line-height:1.6}
+#paper14{background:#eee7d8;display:grid;place-items:center;min-height:125px;border-radius:10px;overflow:hidden}
+#paper14 canvas{touch-action:none;max-width:100%;max-height:50dvh;cursor:crosshair}
+.scan14 [hidden]{display:none!important}
+@media(max-width:680px){.scanGrid{grid-template-columns:1fr;gap:2px}.scan14{padding:12px}.scan14 textarea{height:130px}#paper14 canvas{max-height:34dvh}.scan14 .scanTools{gap:5px}}
+dialog.scan14 select{height:44px!important;min-height:44px!important;line-height:1.3!important;padding:6px 25px 6px 10px!important;max-width:100%;font-size:16px}
+dialog.scan14 select{appearance:none;-webkit-appearance:none;background:#e5ebdf linear-gradient(45deg,transparent 50%,#385548 50%) right 10px center / 7px 7px no-repeat;line-height:24px!important}

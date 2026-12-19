@@ -47,8 +47,8 @@ const journal12=(()=>{
  function active(){return lists().find(x=>x.id===current)||lists()[0]}
  function create(id=''){
   const x=lists().find(x=>x.id===id),books=x?.books||[];
-  openModal('共读书单 · 全员可见',inp('title','书单名称',x?.title||'','text','required maxlength="60"')+area('entries','每行一本，自动去重',books.join('\n'),6,'maxlength="15000"')+`<details><summary>从共同书架补充</summary>${state.books.map((b,i)=>`<label class="check12"><input name="extra" value="${i}" type="checkbox"> ${E(b.title)} · ${E(b.author)}</label>`).join('')||'共同书架为空'}</details>`,d=>{
-   const title=d.get('title').trim(),books=[...new Set([...d.get('entries').split('\n'),...d.getAll('extra').map(i=>state.books[i]?.title||'')].map(v=>v.trim()).filter(Boolean))];
+  openModal('共读书单 · 全员可见',inp('title','书单名称',x?.title||'','text','required maxlength="60"')+area('entries','每行一本，自动去重',books.join('\n'),6,'maxlength="15000"')+`<details open><summary>从待读提议补充</summary>${state.wishlist.map((w,i)=>`<label class="check12"><input type="checkbox" name="wish" value="${i}">${E(w.title)} · ${w.votes.length} 票</label>`).join('')||'暂无提议'}</details><details><summary>从共同书架补充</summary>${state.books.map((b,i)=>`<label class="check12"><input name="extra" value="${i}" type="checkbox"> ${E(b.title)} · ${E(b.author)}</label>`).join('')||'共同书架为空'}</details>`,d=>{
+   const title=d.get('title').trim(),books=[...new Set([...d.get('entries').split('\n'),...d.getAll('wish').map(i=>state.wishlist[i]?.title||''),...d.getAll('extra').map(i=>state.books[i]?.title||'')].map(v=>v.trim()).filter(Boolean))];
    if(!title||!books.length){alert('请填书单名并至少加一本书');return false}
    if(id&&JSON.stringify(lists().find(a=>a.id===id))!==JSON.stringify(x)){alert('书单已更新，请重新打开');return false}
    current=id||uid();state.lists12=[{id:current,title,books,used:(x?.used||[]).filter(t=>books.includes(t)),last:books.includes(x?.last)?x.last:''},...lists().filter(a=>a.id!==id)]
@@ -62,7 +62,7 @@ const journal12=(()=>{
  }
  function draw(){
   ensure();const x=active(),left=x?x.books.length-x.used.length:0;
-  return `<section class="panel d10 plan12"><div class="bar10"><h2>书单抽选</h2><button onclick="journal12.create()">＋ 新建书单</button></div>
+  return `<section class="panel d10 plan12"><div class="bar10"><h2>共读书单</h2><button onclick="draw10()">从未读书架盲抽</button><button onclick="journal12.create()">＋ 新建书单</button></div>
   ${x?`<div class="bar10"><select aria-label="选择书单" onchange="journal12.switch(this.value)">${lists().map(a=>`<option value="${a.id}" ${a.id===x.id?'selected':''}>${E(a.title)}</option>`).join('')}</select><button onclick="journal12.create('${x.id}')">编辑</button><button onclick="journal12.remove('lists12','${x.id}')">删除</button></div>
   <div class="ticket12"><small>共同书单 · 本轮剩余 ${left} / ${x.books.length}</small><h2 id="result12">${x.last?E(x.last):'下一本读什么？'}</h2>
   ${left?'<button onclick="journal12.roll()">抽一本</button>':'本轮已抽完'} ${x.last?'<button onclick="journal12.schedule()">加入共读日历</button>':''}</div>
@@ -71,6 +71,6 @@ const journal12=(()=>{
  }
  return {calendar,draw,create,pick,edit,jump,remove,join,roll,filter:v=>{filter=v;render()},switch:v=>{current=v;render()},reset:()=>{if(confirm('清空这份书单本轮的抽取结果？')){const x=active();x.used=[];x.last='';save()}},schedule:()=>{const t=active().last;chosen=today();go('salon');edit('','共读《'+t+'》')}}
 })();
-morePages.salon=journal12.calendar;morePages.draw=journal12.draw;
+morePages.salon=journal12.calendar;morePages.draw=morePages.wishlist=()=>journal12.draw()+wishlistPage();
 const homeRender12=home;
-home=function(){return '<div class="bar10 d10 home12"><button onclick="go(&quot;books&quot;)">图书馆</button><button onclick="go(&quot;notes&quot;)">阅读笔记</button><button onclick="go(&quot;meetings&quot;)">读书会</button><button onclick="go(&quot;salon&quot;)">日历</button><button onclick="go(&quot;draw&quot;)">抽书</button></div>'+homeRender12()};
+home=function(){return '<div class="bar10 d10 home12"><button onclick="go(&quot;books&quot;)">图书馆</button><button onclick="go(&quot;notes&quot;)">阅读笔记</button><button onclick="go(&quot;meetings&quot;)">读书会</button><button onclick="go(&quot;salon&quot;)">日历</button><button onclick="go(&quot;draw&quot;)">共读书单</button></div>'+homeRender12()};

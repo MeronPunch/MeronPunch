@@ -1,0 +1,46 @@
+.pics13,.strip13,.write13{display:flex;align-items:center;gap:7px}
+.pics13{flex-wrap:wrap}.pics13 span{display:grid}.pics13 img{width:90px;height:90px;object-fit:cover;border-radius:10px}.zoom13{max-width:96vw;border:0;border-radius:15px}.zoom13 img{display:block;max-height:78dvh;max-width:87vw}
+.sub13 button[aria-pressed=true],#live13 .write13 button{background:#395f50;color:white}
+.scene13{margin-top:10px}.scene13 h2,.scene13 p{margin:5px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.strip13{padding:6px 10px;background:#354e45;color:#fff8e2;border-radius:14px 14px 0 0;font-size:14px;font-variant-numeric:tabular-nums}
+.strip13 b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.strip13 strong{color:#ffdb95}.strip13 button{background:#ffffff20;color:white;padding:6px 9px;border:0;border-radius:10px}
+#live13{--h13:clamp(460px,62dvh,740px);min-width:0}
+#live13 .split12{height:var(--h13);padding:6px;background:#354e45;border-radius:0 0 16px 16px;gap:6px}
+#live13 :is(.left13,.live,.right13){height:100%;min-height:0;min-width:0;margin:0}
+#live13 :is(.live,.right13){display:flex;flex-direction:column;gap:5px;padding:13px;overflow:hidden}
+#live13 h3,#live13 .bar10,#live13 form{margin:0}
+#live13 :is(#chatList,#log13){flex:1;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain}
+#log13{background:repeating-linear-gradient(transparent 0 27px,#94785719 27px 28px);padding:0 8px}
+#log13:empty:before{content:"写入后，大家的段落会按时间排在这里。";font-size:13px;color:#786649}
+#log13 p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 8px;line-height:28px}
+#live13 .write13 textarea{flex:1;min-width:0;resize:none;margin:0}#divider13{display:none}
+body:has(.wide13) .main{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:none!important;animation:none!important}
+body:has(.wide13){overflow:hidden}
+#live13.wide13{position:fixed;inset:var(--top13) 0 auto;z-index:99999;height:var(--vh13);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:#354e45;overflow:auto;display:flex;flex-direction:column}
+#live13.wide13 .split12{flex:1;min-height:0;margin:0}
+#live13.wide13>.panel{display:none}
+@media(max-width:820px){
+#live13{--h13:clamp(460px,calc(var(--vh13) - 154px),790px)}
+#live13 .split12{grid-template-rows:minmax(0,var(--ratio)) 20px minmax(0,1fr);gap:0;padding:3px}
+#divider13{display:block;margin:0;width:100%;min-height:0;height:20px;padding:0 20%;accent-color:#d0aa72;touch-action:none}
+#live13 :is(.live,.right13){padding:6px 9px;gap:2px}
+#live13 :is(h3,.textbutton,small){font-size:12px}
+#live13 :is(button,input,textarea):not(#divider13){min-height:0;padding:5px 7px}
+#live13 textarea{height:40px;font-size:16px}
+#live13 .bar10 button{font-size:12px;margin-left:auto}
+#live13 .strip13{font-size:12px}
+#live13 #stream{font-size:11px}
+#live13.wide13 .split12{min-height:300px}
+}
+#log13 .textbutton{font-size:12px}
+#live13 .chatmsg{flex-shrink:0;width:fit-content;max-width:94%;padding:5px 9px}
+#live13 .chatmsg .sender94 button{display:inline-flex;align-items:center;gap:5px}
+#live13 .chatmsg .sender94 img{width:24px;height:24px}
+#live13 .chatmsg.mine{align-self:flex-end}
+#live13 .chatmsg:not(.mine){align-self:flex-start}
+#live13 .chatlist{align-items:stretch}
+#live13 .strip13{position:sticky;top:0;z-index:2}
+#live13 .strip13 time{white-space:nowrap}
+#live13 .strip13 strong:before{content:'◷ ';font-size:.9em}
+#live13.wide13~*{visibility:hidden}
+#live13 .chatmsg .bubble11{max-width:100%}

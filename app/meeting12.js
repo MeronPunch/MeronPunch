@@ -22,7 +22,7 @@ const meeting12=(()=>{
    if(action==='end'&&!confirm('结束本期并保留时长、讨论与纪要？'))return;
    m.spent12=elapsed(m);m.start12=0;m.status=action==='end'?'已完成':'已暂停'
   }
-  picked=m.id;save()
+  picked=m.id;save();if(action==='start')$('live13')?.scrollIntoView({block:'center'})
  }
  function minutes(){
   const m=current(),id=m.id,prior=m.record||'';
@@ -44,21 +44,25 @@ const meeting12=(()=>{
   if(scope!==vault10.who()){scope=vault10.who();picked=key='';drafts.clear()}
   const m=current(),list=order().reverse();
   return `<section class="panel d10 conference12">
-  <div class="bar10"><h2>读书会</h2><button onclick="openMeeting()">＋ 新一期</button><button onclick="go('salon')">日历</button><button onclick="go('draw')">抽书</button></div>
+  <div class="bar10"><h2>读书会</h2><button onclick="openMeeting()">＋ 新一期</button><button onclick="go('salon')">日历</button><button onclick="go('draw')">共读书单</button></div>
   ${m?`<select aria-label="选择期次" onchange="meeting12.choose(this.value)">${list.map(a=>`<option value="${a.id}" ${m.id===a.id?'selected':''}>${E(a.date||'待定')} · ${E(a.title)} · ${E(a.status)}</option>`).join('')}</select>
   ${running()&&running()!==m?'<button onclick="meeting12.live()">回到正在进行的读书会</button>':''}
-  <div class="topic12"><small>本期主题　·　${E(m.date||'待定')}　${E(m.status)}</small><h2>${E(m.title)}</h2>
+  <div class="scene13"><small>当地时间　<time id="now13"></time>　·　${E(m.status)}</small><h2>${E(m.title)}</h2>
   ${m.book?`<button onclick="detail('${E(m.book)}')">${E(bookTitle(m.book))}</button>`:''}
-  <p>${E(m.topics||'可在编辑中添加本期要讨论的问题。')}</p><div class="bar10"><strong id="spent12">${clock(elapsed(m))}</strong>
+  <p>${E(m.topics||'可在编辑中添加本期要讨论的问题。')}</p><div class="bar10"><span>会议时长</span><strong id="spent12">${clock(elapsed(m))}</strong>
   ${m.start12?'<button onclick="meeting12.control(&quot;pause&quot;)">暂停</button>':`<button onclick="meeting12.control('start')">${m.spent12||m.status==='已完成'?'继续会议':'开始会议'}</button>`}
   ${m.status==='已完成'?'':'<button onclick="meeting12.control(&quot;end&quot;)">结束</button>'}
   <button onclick="openMeeting('${m.id}')">编辑</button></div></div>
-  <div class="bar10"><button onclick="voice11.menu()">双人语音</button><button onclick="meeting12.note()">我的私人笔记</button><button onclick="meeting12.minutes()">写共同纪要</button></div>
-  <small>会议时长由成员共同控制。结束会议后，请另外挂断语音。</small>
-  </section><div class="split12"><div>${chatSection().replace('实时聊天室','本期讨论').replace('maxlength="2000"','maxlength="1800"').replace('和朋友说点什么…','全体书房成员可见…')}</div>
-  <section class="panel d10"><h3>会议纪要</h3><p class="record12">${E(m.record||'还没有共同记录。')}</p>
-  <div class="bar10"><button onclick="meeting12.pdf('word')">下载 Word</button><button onclick="meeting12.pdf('pdf')">下载 PDF</button><button onclick="meeting12.pdf()">打印</button></div>
-  ${(m.versions12||[]).map(a=>`<details><summary>${E(new Date(a.time).toLocaleString())} 旧稿</summary><p class="record12">${E(a.text)}</p></details>`).join('')}</section></div>`:
+  </section><div id="live13">
+  <div class="strip13"><b>${E(m.title)}</b><time id="local13"></time><strong id="duration13"></strong><button onclick="room13.expand()" id="expand13">全屏</button></div>
+  <div class="split12"><div class="left13">${chatSection().replace('实时聊天室','本期讨论').replace('maxlength="2000"','maxlength="1800"').replace('和朋友说点什么…','发到本期讨论…').replace('>语音<','>双人语音<')}</div>
+  <input type="range" id="divider13" min="32" max="68" aria-label="上下分屏比例" oninput="room13.resize(this.value)"><section class="panel d10 right13"><div class="bar10"><h3>共同纪要</h3><button onclick="meeting12.note()">我的私人笔记</button></div>
+  <div id="log13" aria-live="polite"></div>
+  <div class="write13"><textarea id="memo13" rows="2" maxlength="1700" aria-label="共同纪要新段落" placeholder="一起记下观点、分歧或待议问题…"></textarea><button onclick="room13.add()">写入</button></div>
+  </section></div><section class="panel d10">  <details open><summary>整理稿</summary><p class="record12">${E(m.record||'')}</p>
+  <div class="bar10"><button onclick="meeting12.minutes()">编辑整理稿</button><button onclick="meeting12.pdf('word')">下载 Word</button><button onclick="meeting12.pdf('pdf')">下载 PDF</button><button onclick="meeting12.pdf()">打印</button></div>
+  ${(m.versions12||[]).map(a=>`<details><summary>${E(new Date(a.time).toLocaleString())} 旧稿</summary><p class="record12">${E(a.text)}</p></details>`).join('')}</details></section>
+  <section class="panel d10 bar10"><strong>本期会议记录</strong><small>书房成员可见 · 含文字聊天、纪要与整理稿，不录音</small><button onclick="room13.exportAll('word')">完整 Word</button><button onclick="room13.exportAll('pdf')">完整 PDF</button></section></div>`:
   '<div class="topic12"><h2>本期主题待定</h2><p>创建第一期，选一本书，写下想一起讨论的问题。</p><button onclick="openMeeting()">创建读书会</button></div></section>'}
   <details class="panel d10"><summary>历期记录与管理 · ${list.length} 期</summary>${meetingsPage()}</details>`
  }
@@ -69,9 +73,9 @@ const meeting12=(()=>{
  }
  function after(){
   const k=tag();
-  if(k!==key){key=k;filter11='';quote11=null;chatDraft=drafts.get(k)||'';if($('chatInput'))$('chatInput').value=chatDraft}
+  if(k!==key){key=k;limit11=100;if(identity)loadChat();filter11='';quote11=null;chatDraft=drafts.get(k)||'';if($('chatInput'))$('chatInput').value=chatDraft}
   if($('chatInput'))updateChat()
  }
- return {choose,control,minutes,note,pdf,view,tag,prefix,before,after,live:()=>choose(running().id),text:s=>s.slice(prefix(s).length),created:id=>{picked=id},forget:()=>{drafts.clear();scope=key=picked=''}}
+ return {current,choose,control,minutes,note,pdf,view,tag,prefix,before,after,live:()=>choose(running().id),text:s=>s.slice(prefix(s).length),created:id=>{picked=id},forget:()=>{drafts.clear();scope=key=picked=''}}
 })();
 morePages.meetings=meeting12.view;

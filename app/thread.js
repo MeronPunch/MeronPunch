@@ -26,10 +26,10 @@ function actions11(i){
  }
 }
 updateChat=function(){if(page==="silence")still12.notify();
- const el=$('chatList');if(!el)return;draft11();
+ room13.refresh();const el=$('chatList');if(!el)return;draft11();
  const near=el.scrollHeight-el.scrollTop-el.clientHeight<70,top=el.scrollTop;
  const html=chatRows.map((x,i)=>{
- if(meeting12.prefix(x.body)!==meeting12.tag()||!meeting12.text(x.body).includes(filter11))return '';
+ if((meeting12.tag()&&meeting12.text(x.body).startsWith(room13.marker))||meeting12.prefix(x.body)!==meeting12.tag()||!meeting12.text(x.body).includes(filter11))return '';
  const original=x.reply_id&&chatRows.find(r=>r.id===x.reply_id);
  const quote=original?`<button class="reference11" onclick="jump11('${original.id}')">${E(member(original.sender))}<br>${E(meeting12.text(original.body).slice(0,100))}</button>`:x.quoted?'<small>原消息已撤回或不在可见范围</small>':'';
  return `<div id="msg-${x.id}" class="chatmsg ${x.sender===(identity||state.active)?'mine':''}" oncontextmenu="event.preventDefault();actions11(${i})" ontouchstart="hold11=setTimeout(()=>actions11(${i}),550)" ontouchmove="clearTimeout(hold11)" ontouchend="clearTimeout(hold11)">
